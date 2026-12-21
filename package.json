@@ -1,6 +1,6 @@
 {
 	"name": "yedra",
-	"version": "0.21.5",
+	"version": "0.21.6",
 	"repository": "github:0codekit/yedra",
 	"main": "dist/index.js",
 	"types": "dist/index.d.ts",
@@ -16,11 +16,11 @@
 	},
 	"sideEffects": false,
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.7",
-		"@types/node": "^26.6.6",
+		"@biomejs/biome": "^2.6.11",
+		"@types/node": "^26.6.12",
 		"@types/ws": "^8.18.2",
-		"typescript": "^7.0.2",
-		"vitest": "^5.1.0"
+		"typescript": "^7.1.2",
+		"vitest": "^5.1.2"
 	},
 	"bugs": "https://github.com/0codekit/yedra/issues",
 	"contributors": [
@@ -58,6 +58,6 @@
 		"@opentelemetry/api": "^1.10.0",
 		"@standard-schema/spec": "^1.1.0",
 		"mime": "^4.1.2",
-		"ws": "^8.23.0"
+		"ws": "^8.23.4"
 	}
 }

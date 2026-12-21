@@ -378,6 +378,24 @@ the client sends are answered automatically too; subscribe to `ping` only to
 observe them. Unlike the other events, `ping` and `pong` are not queued: one
 that arrives before a handler exists is dropped, since it is stale by then.
 
+### Backpressure
+
+`send` never blocks: whatever the client cannot take yet is queued in the
+server's memory. `ws.bufferedAmount` says how many bytes are still waiting, so a
+handler streaming to a slow client can hold off until it catches up:
+
+```ts
+do(ws) {
+  const timer = setInterval(() => {
+    if (ws.bufferedAmount > 1024 * 1024) {
+      return; // skip this update; the client is behind
+    }
+    ws.send(JSON.stringify(currentState()));
+  }, 100);
+  ws.on("close", () => clearInterval(timer));
+}
+```
+
 ### WebSocket Security
 
 WebSockets are not covered by the same-origin policy: a page on any site can

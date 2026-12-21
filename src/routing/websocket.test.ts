@@ -220,3 +220,43 @@ test('pings that arrive before a handler exists are dropped, not queued', async 
   ws.close();
   await context.stop();
 });
+
+test('bufferedAmount reports data that has not been sent yet', async () => {
+  let report: (amounts: { before: number; after: number }) => void = () => {};
+  const reported = new Promise<{ before: number; after: number }>((resolve) => {
+    report = resolve;
+  });
+  const size = 16 * 1024 * 1024;
+  const context = await new Yedra()
+    .use(
+      '/buffered',
+      new Ws({
+        category: 'Test',
+        summary: 'Sends more than the socket can take at once.',
+        params: {},
+        query: {},
+        headers: {},
+        do(socket) {
+          const before = socket.bufferedAmount;
+          // Far more than a socket accepts in one synchronous write, so most of
+          // it must still be queued when `send` returns.
+          socket.send(new Uint8Array(size));
+          report({ before, after: socket.bufferedAmount });
+        },
+      }),
+    )
+    .listen(0, { quiet: true });
+  const ws = new NodeWebSocket(`ws://localhost:${context.port}/buffered`, {
+    maxPayload: 2 * size,
+  });
+  const received = new Promise<Buffer>((resolve) =>
+    ws.once('message', (data: Buffer) => resolve(data)),
+  );
+  const { before, after } = await reported;
+  expect(before).toBe(0);
+  expect(after).toBeGreaterThan(0);
+  expect(after).toBeLessThanOrEqual(size + 14);
+  expect((await received).length).toBe(size);
+  ws.close();
+  await context.stop();
+});

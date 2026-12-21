@@ -8,6 +8,20 @@ While yedra is below 1.0.0, breaking changes may land in minor releases.
 
 ## [Unreleased]
 
+## [0.21.6] - 2026-12-21
+
+### Added
+
+- **WebSocket backpressure**: `ws.bufferedAmount` reports how many bytes passed
+  to `send` are still queued, waiting for the client. `send` never blocks, so
+  an endpoint streaming to a slow client had no way to notice it falling behind
+  while the backlog grew in the server's memory.
+
+### Changed
+
+- **Dependencies updated**: `ws` to 8.23.4. Development moved to TypeScript 7.1,
+  Biome 2.6.11 and vitest 5.1.2.
+
 ## [0.21.5] - 2026-11-20
 
 ### Added
@@ -731,7 +745,8 @@ behaviour without a compile error. Anything generating clients from
 - The `onmessage` and `onclose` setters on `YedraWebSocket`, replaced by `on`.
 - The `uuid` runtime dependency.
 
-[Unreleased]: https://github.com/0codekit/yedra/compare/v0.21.5...HEAD
+[Unreleased]: https://github.com/0codekit/yedra/compare/v0.21.6...HEAD
+[0.21.6]: https://github.com/0codekit/yedra/releases/tag/v0.21.6
 [0.21.5]: https://github.com/0codekit/yedra/releases/tag/v0.21.5
 [0.21.1]: https://github.com/0codekit/yedra/releases/tag/v0.21.1
 [0.21.0]: https://github.com/0codekit/yedra/releases/tag/v0.21.0

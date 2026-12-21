@@ -133,6 +133,18 @@ class YedraWebSocket {
   }
 
   /**
+   * The number of bytes passed to `send` that have not yet been handed to the
+   * operating system — data queued because the client, or the network to it,
+   * is slower than the server is producing. `send` never blocks, so a handler
+   * that streams to a slow client should check this and hold off while it is
+   * large, or that client's backlog will grow in the server's memory without
+   * limit.
+   */
+  public get bufferedAmount(): number {
+    return this.ws.bufferedAmount;
+  }
+
+  /**
    * Send a ping frame. The client answers with a pong carrying the same
    * payload, which arrives as a `pong` event — so a ping that goes unanswered
    * for too long means the connection is dead, even if TCP has not noticed.
